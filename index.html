@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello World - Auth Demo</title>
+  <style>
+    body { font-family: sans-serif; max-width: 400px; margin: 80px auto; padding: 0 20px; }
+    button { padding: 10px 20px; cursor: pointer; font-size: 14px; border: none; border-radius: 4px; }
+    #login-btn { background: #0070f3; color: white; }
+    #logout-btn { background: #e00; color: white; }
+    #status { margin: 20px 0; padding: 12px; border-radius: 4px; background: #f0f0f0; }
+  </style>
+</head>
+<body>
+  <h1>Hello World</h1>
+  <div id="status">Not logged in</div>
+  <button id="login-btn" onclick="login()">Log In</button>
+  <button id="logout-btn" onclick="logout()" style="display:none">Log Out</button>
+
+  <script>
+    const TOKEN_KEY = 'auth_token';
+
+    function getToken() {
+      return localStorage.getItem(TOKEN_KEY);
+    }
+
+    function login() {
+      const token = 'demo-token-' + Date.now();
+      localStorage.setItem(TOKEN_KEY, token);
+      updateUI();
+    }
+
+    function logout() {
+      localStorage.removeItem(TOKEN_KEY);
+      sessionStorage.clear();
+      updateUI();
+    }
+
+    function updateUI() {
+      const token = getToken();
+      const status = document.getElementById('status');
+      const loginBtn = document.getElementById('login-btn');
+      const logoutBtn = document.getElementById('logout-btn');
+
+      if (token) {
+        status.textContent = 'Logged in (token: ' + token + ')';
+        status.style.background = '#d4edda';
+        loginBtn.style.display = 'none';
+        logoutBtn.style.display = 'inline-block';
+      } else {
+        status.textContent = 'Not logged in';
+        status.style.background = '#f0f0f0';
+        loginBtn.style.display = 'inline-block';
+        logoutBtn.style.display = 'none';
+      }
+    }
+
+    // Initialize UI on page load
+    updateUI();
+  </script>
+</body>
+</html>
